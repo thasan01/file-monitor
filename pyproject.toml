@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-monitor"
+version = "0.1.0"
+description = "Generic, plugin-driven filesystem monitoring service"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "watchdog==7.1.0",
+]
+
+[project.scripts]
+file-monitor = "file_monitor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["file_monitor*"]

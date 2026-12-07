@@ -1,0 +1,18 @@
+[Unit]
+Description=Generic plugin-driven file monitor service
+After=local-fs.target network-online.target
+Wants=network-online.target
+RequiresMountsFor=/mnt/storage
+
+[Service]
+Type=simple
+User=filemonitor
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/file-monitor/secrets.env
+ExecStart=/opt/file-monitor/.venv/bin/file-monitor --config /etc/file-monitor/config.json
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

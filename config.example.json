@@ -1,0 +1,65 @@
+{
+  "plugin_dirs": [],
+  "include_dirs": [],
+  "workers": 2,
+  "watches": [
+    {
+      "name": "camera-retention",
+      "path": "/mnt/storage/iot/camera",
+      "recursive": true,
+      "events": ["created", "moved"],
+      "plugin": "rolling_retention",
+      "config": {
+        "min_age_seconds": 300,
+        "rules": [
+          {
+            "folder": "*",
+            "max_size": "10 GiB",
+            "target_size": "8 GiB"
+          }
+        ]
+      }
+    },
+    {
+      "name": "backups-retention",
+      "path": "/mnt/storage/backups",
+      "recursive": true,
+      "events": ["created", "moved"],
+      "plugin": "rolling_retention",
+      "config": {
+        "min_age_seconds": 60,
+        "max_size": "50 GiB",
+        "target_size": "40 GiB"
+      }
+    },
+    {
+      "name": "camera-clip-webhook",
+      "path": "/mnt/storage/iot/camera",
+      "recursive": true,
+      "events": ["closed"],
+      "patterns": ["*.mp4"],
+      "plugin": "webhook",
+      "config": {
+        "url": "https://hooks.example.com/camera",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer ${WEBHOOK_TOKEN}"
+        },
+        "timeout_seconds": 10,
+        "retries": 2
+      }
+    },
+    {
+      "name": "inbox-script",
+      "path": "/mnt/storage/inbox",
+      "recursive": false,
+      "events": ["closed", "moved"],
+      "patterns": ["*.pdf"],
+      "plugin": "python_script",
+      "config": {
+        "script": "/etc/file-monitor/scripts/process_pdf.py",
+        "timeout_seconds": 60
+      }
+    }
+  ]
+}
