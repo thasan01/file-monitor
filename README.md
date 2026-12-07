@@ -104,5 +104,4 @@ sudo systemctl restart file-monitor
 ```sh
 .venv/bin/python -m unittest discover -s tests -v
 ```
-# file-monitor
-# file-monitor
+
